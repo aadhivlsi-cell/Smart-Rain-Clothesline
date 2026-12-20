@@ -1,10 +1,10 @@
-# Smart rain clothesline
+# ESP32 rain detection and automatic clothesline
 
 **ESP32 · Blynk · BTS7960**
 
-An ESP32 reads a rain sensor and commands a motor to retract a clothesline. The Blynk dashboard reports rain, position and automatic mode.
+Use a rain sensor, ESP32 and BTS7960 motor driver to retract a clothesline and monitor its position in Blynk.
 
-[Firmware](Smart_Clothesline_ESP32.ino) · [Project report](Complete_Project_Report.docx) · [Slides](Project_Presentation.pptx)
+[Project guide](https://aadhivlsi-cell.github.io/projects/smart-rain-clothesline.html) · [Source code](Smart_Clothesline_ESP32.ino) · [Wiring overview](Wiring_Overview.png)
 
 ![Wiring overview](Wiring_Overview.png)
 
@@ -20,7 +20,8 @@ An ESP32 reads a rain sensor and commands a motor to retract a clothesline. The 
 
 ## Setup checklist
 
-Files:
+### Files
+
 1. Complete_Project_Report.docx — report, wiring overview, budget, testing, viva and demo script.
 2. Project_Presentation.pptx — 10-slide presentation.
 3. Smart_Clothesline_ESP32.ino — ESP32 firmware starter.
@@ -34,6 +35,10 @@ IMPORTANT BEFORE POWER-UP
 - Install Blynk library and fill in the template ID, auth token and Wi-Fi credentials.
 - The sketch uses ESP32 Arduino core 3.x LEDC functions.
 - Verify the exact BTS7960 terminal labels and switch wiring on your hardware.
+
+## How does the controller decide when to retract?
+
+The ESP32 reads the rain sensor and tracks the mechanism’s position using limit switches. Blynk separates the raw sensor value on V3 from the rain decision on V0, so you can compare them while adjusting the threshold.
 
 ## Try your own version
 
